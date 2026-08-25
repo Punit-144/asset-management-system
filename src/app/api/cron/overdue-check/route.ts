@@ -5,6 +5,7 @@ import { sendOverdueReminderEmail, sendEscalationEmail } from "@/lib/email";
 // Lookup table: issuer name -> their email address
 const ISSUER_EMAILS: Record<string, string> = {
   "Kalpesh Sompura": "kalpeshs@ihub-drishti.ai",
+  "Keshav Agarwal": "animator3d@ihub-drishti.ai",
   "Dr. Vishakha Pareek": "vishakhapareek@ihub-drishti.ai",
 };
 

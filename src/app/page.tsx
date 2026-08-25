@@ -252,6 +252,7 @@ export default function AssetManagementForm() {
                 <select value={issuedBy} onChange={(e) => setIssuedBy(e.target.value)} required className="w-full p-2 border border-gray-300 rounded-md bg-white">
                   <option value="" disabled>Select Issuer</option>
                   <option value="Kalpesh Sompura">Kalpesh Sompura</option>
+                  <option value="Keshav Agarwal">Keshav Agarwal</option>
                   <option value="Dr. Vishakha Pareek">Dr. Vishakha Pareek</option>
                 </select>
               </div>
