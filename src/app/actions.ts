@@ -52,10 +52,19 @@ export async function getCheckedOutAssets() {
           orderBy: { createdAt: 'desc' },
           take: 1 // Gets the most recent log to see WHO currently has it
         }
-      },
-      orderBy: { name: 'asc' }
+      }
     });
-    return { success: true, data: outAssets };
+
+    // Sort by the checkout date (most recent log per asset), latest first.
+    // Prisma can't order the top-level query by a nested relation's field
+    // directly, so sort here using the already-fetched latest log.
+    const sorted = [...outAssets].sort((a, b) => {
+      const aTime = a.logs[0]?.createdAt ? new Date(a.logs[0].createdAt).getTime() : 0;
+      const bTime = b.logs[0]?.createdAt ? new Date(b.logs[0].createdAt).getTime() : 0;
+      return bTime - aTime;
+    });
+
+    return { success: true, data: sorted };
   } catch (error) {
     console.error("Failed to fetch overview:", error);
     return { success: false, error: "Failed to load overview." };
